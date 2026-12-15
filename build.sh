@@ -40,7 +40,7 @@ fi
 mkdir folder
 cd folder
 cp "$SHARUN" .
-cp -a "${GITHUB_WORKSPACE}/HelloWorld.AppDir" .
+cp -a "${GITHUB_WORKSPACE}"/HelloWorld.AppDir/* .
 "$SHARUN" l -p -v -e -s -k "${GITHUB_WORKSPACE}/HelloWorld.AppDir/bin/scrips.sh" /usr/bin/dash
 ln test.png .DirIcon
 ln sharun AppRun
