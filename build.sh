@@ -16,7 +16,7 @@ UPINFO="gh-releases-zsync|$GITHUB_REPOSITORY_OWNER|$REPO|$TAG|*$ARCH.AppImage.zs
 
 VERSION="0.0.0"
 
-pacman -Syu --noconfirm wget dash
+pacman -Syu --noconfirm wget dash file binutils patchelf findutils grep sed coreutils strace
 
 case "$ARCH" in
 	x86_64|aarch64) :;;
