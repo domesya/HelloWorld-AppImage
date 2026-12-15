@@ -20,7 +20,7 @@ pacman -Syu --noconfirm wget dash
 
 case "$ARCH" in
 	x86_64|aarch64) :;;
-	*) >&2 echo "Unsupported architecture"
+	*) >&2 echo "Unsupported architecture"; exit 1;;
 esac
 
 _download() {
