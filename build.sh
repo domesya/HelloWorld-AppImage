@@ -31,7 +31,8 @@ if [ ! -x "$SHARUN" ]; then
 	echo "Downloading sharun..."
 	_download "$SHARUN" "$SHARUN_LINK"
 	chmod +x "$SHARUN"
-elif [ ! -x "$APPIMAGETOOL" ]; then
+fi
+if [ ! -x "$APPIMAGETOOL" ]; then
 	echo "Downloading appimagetool..."
 	_download "$APPIMAGETOOL" "$APPIMAGETOOL_LINK"
 	chmod +x "$APPIMAGETOOL" "$APPIMAGETOOL_LINK"
