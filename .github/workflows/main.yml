@@ -26,6 +26,7 @@ jobs:
       
       - name: Run build script
         run: |
+           sudo apt install file binutils patchelf findutils grep sed coreutils strace -y
           /bin/sh ./build.sh
 
       - name: Upload artifact
