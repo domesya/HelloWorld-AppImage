@@ -38,12 +38,12 @@ if [ ! -x "$APPIMAGETOOL" ]; then
 	chmod +x "$APPIMAGETOOL"
 fi
 
-"$SHARUN" lib4bin --hard-links --dst-dir ~/HelloWorld.AppDir /usr/bin/dash
+"$SHARUN" lib4bin --hard-links --dst-dir "$PWD/HelloWorld.AppDir" /usr/bin/dash
 
 (
-	cd ~/HelloWorld.AppDir
+	cd "$PWD/HelloWorld.AppDir"
 	ln ./sharun ./AppRun
 )
 
 # "$APPIMAGETOOL" ~/HelloWorld.AppDir -u "$UPINFO" -o ~/dist
-"$APPIMAGETOOL" ~/HelloWorld.AppDir --output ~/dist
+"$APPIMAGETOOL" "$PWD/HelloWorld.AppDir" --output "$PWD/dist"
