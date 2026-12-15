@@ -35,7 +35,7 @@ fi
 if [ ! -x "$APPIMAGETOOL" ]; then
 	echo "Downloading appimagetool..."
 	_download "$APPIMAGETOOL" "$APPIMAGETOOL_LINK"
-	chmod +x "$APPIMAGETOOL" "$APPIMAGETOOL_LINK"
+	chmod +x "$APPIMAGETOOL"
 fi
 
 "$SHARUN" lib4bin --hard-links --dst-dir ~/HelloWorld.AppDir /usr/bin/dash
