@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=HelloWorld
+Terminal=false
+Type=Application
+Exec=scrips.sh
+Icon=test.png
+StartupWMClass=HelloWorld
