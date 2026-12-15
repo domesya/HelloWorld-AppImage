@@ -42,7 +42,7 @@ fi
 
 (
 	cd "$PWD/HelloWorld.AppDir"
-	ln ./sharun ./AppRun
+	ln -f ./sharun ./AppRun
 )
 
 # "$APPIMAGETOOL" ~/HelloWorld.AppDir -u "$UPINFO" -o ~/dist
