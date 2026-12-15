@@ -43,7 +43,6 @@ fi
 (
 	cd ~/HelloWorld.AppDir
 	ln ./sharun ./AppRun
-	cp ./test.png ./.DirIcon
 )
 
 # "$APPIMAGETOOL" ~/HelloWorld.AppDir -u "$UPINFO" -o ~/dist
