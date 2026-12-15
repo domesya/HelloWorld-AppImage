@@ -4,7 +4,7 @@ set -e
 ARCH="${ARCH:-$(uname -m)}"
 TMPDIR="${TMPDIR:-/tmp}"
 
-SHARUN_LINK="${SHARUN_LINK:-https://github.com/VHSgunzo/sharun/releases/download/v0.8.1/sharun-$ARCH-aio}"
+SHARUN_LINK="${SHARUN_LINK:-https://github.com/VHSgunzo/sharun/releases/download/v0.8.1/sharun-$ARCH}"
 APPIMAGETOOL_LINK="${APPIMAGETOOL_LINK:-https://github.com/pkgforge-dev/appimagetool/releases/download/0.7.1/appimagetool-full-$ARCH-linux}"
 
 APPIMAGETOOL="${TMPDIR}/appimagetool"
@@ -37,13 +37,13 @@ if [ ! -x "$APPIMAGETOOL" ]; then
 	_download "$APPIMAGETOOL" "$APPIMAGETOOL_LINK"
 	chmod +x "$APPIMAGETOOL"
 fi
-
-"$SHARUN" lib4bin --hard-links --dst-dir "$PWD/HelloWorld.AppDir" /usr/bin/dash
-
-(
-	cd "$PWD/HelloWorld.AppDir"
-	ln -f ./sharun ./AppRun
-)
+mkdir folder
+cd folder
+cp "$SHARUN" .
+cp -a "${GITHUB_WORKSPACE}/HelloWorld.AppDir"
+"$SHARUN" l -p -v -e -s -k "${GITHUB_WORKSPACE}/HelloWorld.AppDir/bin" /usr/bin/dash
+ln sharun AppRun
+cd ..
 
 # "$APPIMAGETOOL" ~/HelloWorld.AppDir -u "$UPINFO" -o ~/dist
-"$APPIMAGETOOL" "$PWD/HelloWorld.AppDir" --output "$PWD/dist"
+"$APPIMAGETOOL" "${GITHUB_WORKSPACE}/folder" --output "$PWD/dist"
