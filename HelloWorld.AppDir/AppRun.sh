@@ -8,7 +8,9 @@ dirname() {
 	[ -n "${1:-}" ] || return 1
 	dir="$1"
 	dir="${dir%%"${dir##*[!/]}"}"
-	[ "${dir##*/*}" ] && dir=.
+	if [ "${dir##*/*}" ]; then
+		dir=.
+	fi
 	dir="${dir%/*}"
 	dir="${dir%%"${dir##*[!/]}"}"
 	printf '%s\n' "${dir:-/}"
@@ -23,24 +25,13 @@ basename() {
 	printf '%s\n' "${dir:-/}"
 }
 
-_readlink() (
-	if [ "${1:-}" = '-f' ] && [ -n "${2:-}" ]; then
-		_target="$2"
-	else
-		_target="${1:-}"
+_readlink() {
+	if [ "${1:-}" = '-f' ] && [ -n "${2:-}" ] && cd -P "$2" 2>/dev/null; then
+		echo "$PWD"
+	else 
+		command readlink "$@"
 	fi
-	if [ -e "$_target" ]; then
-		if [ -d "$_target" ]; then
-			cd -P "$_target" && pwd -P
-		else
-			_dir="$(dirname "$_target")"
-			_base="$(basename "$_target")"
-			cd -P "$_dir" && printf '%s/%s\n' "$(pwd -P)" "$_base"
-		fi
-		return 0;
-	fi 
-	command readlink "$@"
-)
+}
 
 # if [ -f "${APPDIR}/AppRun.lib" ]; then
 # 	. "${APPDIR}/AppRun.lib"
